@@ -1,0 +1,32 @@
+{
+  "smoke": "47428955",
+  "remote_directory": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/f2llm_fixed_hclt_20261022",
+  "earlier_failed_smoke_jobs": [
+    "47428886",
+    "47428920"
+  ],
+  "smoke_verified_state": "COMPLETED",
+  "raw_structure": "47429673",
+  "lvd_low": "47526563",
+  "random_restarts": "47460095",
+  "lvd_evidence": "47488939",
+  "report": "47429677",
+  "recovery_history": [
+    {
+      "receipt": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/quota_recovery_20261023/receipt.json",
+      "previous_lvd_low": "47429674",
+      "previous_random_restarts": "47429675"
+    },
+    {
+      "receipt": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/f2llm_fixed_hclt_20261022/priority_20261025/recovery/receipt.json",
+      "previous_lvd_low": "47460094",
+      "previous_lvd_evidence": "47429676"
+    },
+    {
+      "receipt": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/completion_repair_20261027/receipt.json",
+      "previous_lvd_low": "47488936"
+    }
+  ],
+  "random_low": "47526592",
+  "recovery_20261027": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/completion_repair_20261027/receipt.json"
+}

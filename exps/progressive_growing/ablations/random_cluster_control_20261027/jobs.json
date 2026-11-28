@@ -1,0 +1,28 @@
+{
+  "submitted_utc": "2026-10-27T16:36:59.092439+00:00",
+  "jobs": {
+    "smoke": "47530262",
+    "train": "47530230",
+    "report": "47530231"
+  },
+  "source_sha256": {
+    "README.md": "b7c9cfe4c67bca0b7d6a59b1507283ad107ecc6bfaeea330339bf60e4c4c0a60",
+    "control.py": "d24179e6b7a689bab0aa91f3620883595b96c1e5ab1e0e4a0b604fad7e1968aa",
+    "env.sh": "2b85a2946320e099916c0025c8e6f49737ce4ac49226dc5ae0387b995cfd81f1",
+    "report.sh": "34655586459f94126c2bb7e942262b10a6c8c8d66ea1998a6e49de3adc19ab63",
+    "smoke.jl": "c59736f810447c53d99541dbffde68eb792ae2d6642e28144f031b165b4dbe21",
+    "smoke.sh": "8ab033d1128dac6b4a6de5bb16f153c68a8b405019e77260619d011c9559463d",
+    "submit.py": "3bb88dfee872d06c59a7cfd0a8a20ee45a44747d33e936a7a2abcc87a3216664",
+    "train.jl": "21641f094e1d4d47bbd7b0a47c3e6bd0a8acecd9625e378ecc03a59b092277de",
+    "train.sh": "e83adf21145f3e510a296d2166c2ebc629648253c8b00df7798a7ade4935abe8"
+  },
+  "manifest_sha256": "c89f1ed20dd251863c980c24f988bd640ad131b8bec8e12eb490ec6e8b3fbe48",
+  "superseded_smoke": [
+    {
+      "job": "47530229",
+      "state": "FAILED before training",
+      "reason": "JSON metadata encoding of NumPy arrays; repaired and independent recovery test added.",
+      "old_manifest_sha256": "6ece7a163b1f30e22a84a96214a423d0ae6cd429751b2a0b13974b94c71c0f6f"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+set -euo pipefail
+set +u
+export JULIA_DEPOT_PATH="${JULIA_DEPOT_PATH:-}"
+source /scratch/tmp/mpfeife3/bachelorarbeit/miniconda/etc/profile.d/conda.sh
+conda activate lvd-pg
+set -u
+export BASE_PATH="/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg"
+export PYTHON="$CONDA_PREFIX/bin/python"
+export LD_LIBRARY_PATH="$CONDA_PREFIX/lib:$CONDA_PREFIX/lib/julia:${LD_LIBRARY_PATH:-}"
+export FAISS_CPU_ONLY=1
+export OMP_NUM_THREADS=8
+export OPENBLAS_NUM_THREADS=8
+export PG_SENT_CLUSTERS=200 PG_TOKEN_CLUSTERS=800 PG_HCLT_LATENTS=16
+export PG_INIT_CLUSTERS=2 PG_FINAL_CLUSTERS=4 PG_BATCH_SIZE=256
+export PG_GROW_FRAC=0.4 PG_PRUNE_TH=1e-4 PG_TOKEN_ALPHA=1.0
+export PG_EM_EPOCHS=50 PG_EM_PSEUDOCOUNT=0.1 PG_EARLY_STOP=0 PG_PATIENCE=5 PG_MIN_CID=1
+export PG_FEATURE_HCLT=0 PG_RESTRICT_VOCAB=0 PG_DIRECT_TOKENS=0
+export PG_ADAPTIVE_K=0 PG_HEAD_PHI=0 PG_POST_ESTEP=0 PG_TOKEM_EPOCHS=0
+export ABL_TAG=fullbest_20261018
+unset ABL_CIDS
+
+export SLURM_EXPORT_ENV=ALL

@@ -1,0 +1,229 @@
+{
+  "smoke": "47465188",
+  "baseline": "47465172",
+  "screen": "47591478",
+  "superseded_smoke": [
+    {
+      "job": "47465171",
+      "reason": "Smoke preparation required a small existing cluster; use capped rows instead"
+    },
+    {
+      "job": "47465182",
+      "reason": "Use absolute metadata path in isolated working directory"
+    }
+  ],
+  "extensions": {
+    "token_boundary_20261028": {
+      "root": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/lvd_pg_sentence_tuning_20261024/extensions/token_boundary_20261028",
+      "smoke": "47545421",
+      "screen": "47545422",
+      "depends_on_first_wave": "47465173",
+      "trial": "token_clusters_1600",
+      "note": "New namespace and real GPU smoke gate; parent model sources and active configurations unchanged.",
+      "superseded_dependencies": [
+        "47465173",
+        "47572332"
+      ],
+      "depends_on_repaired_screen": "47591478"
+    },
+    "capacity_interactions_20261028": {
+      "root": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/lvd_pg_sentence_tuning_20261024/repairs/cache_capacity_v1_20261029",
+      "smoke": "47591479",
+      "screen": "47591480",
+      "depends_on_boundary_trial": "47545422",
+      "trials": [
+        "hclt_latents_64",
+        "token1200_latents32"
+      ],
+      "superseded": [
+        {
+          "root": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/lvd_pg_sentence_tuning_20261024/repairs/capacity_atomic_v2_20261029",
+          "smoke": "47572333",
+          "screen": "47572334",
+          "depends_on_boundary_trial": "47545422",
+          "trials": [
+            "hclt_latents_64",
+            "token1200_latents32"
+          ],
+          "superseded": [
+            {
+              "root": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/lvd_pg_sentence_tuning_20261024/extensions/capacity_interactions_20261028",
+              "smoke": "47560700",
+              "screen": "47560701",
+              "depends_on_boundary_trial": "47545422",
+              "trials": [
+                "hclt_latents_64",
+                "token1200_latents32"
+              ],
+              "note": "New namespace and real GPU smoke gate; parent model sources and active configurations unchanged."
+            }
+          ],
+          "note": "Fresh namespace with repaired concurrent JSON writer; original queued extension superseded before fitting."
+        }
+      ],
+      "note": "Fresh cache-first engine namespace, GPU hit-path validated; own capped fallback smoke gates fitting."
+    },
+    "init_capacity_interactions_20261030": {
+      "root": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/lvd_pg_sentence_tuning_20261024/extensions/init_capacity_interactions_20261030",
+      "smoke": "47592648",
+      "screen": "47592649",
+      "depends_on_capacity_trial_array": "47591480",
+      "trials": [
+        "init1_latents32",
+        "init1_token1200",
+        "init1_token1200_latents32",
+        "init1_epochs37",
+        "init1_epochs38",
+        "init2_epochs67"
+      ],
+      "created_unix": 1793319956.4413419,
+      "input_audit_sha256": "04ea93d97a4917e339181278a476548344b5761d8f816e19a8fc2ee0959c25d2",
+      "independent_check_sha256": "dfc69f8c0d15ad2f245b45b40d207b4cd62bd5f1de05ebadeece8c1cca77ff0c",
+      "source_snapshot_sha256": "48b4c100b47ad1677514c54dcb29aacfaf310695a17d456c52aaf67065a807fe",
+      "note": "Prospective interaction and training-budget diagnostics; no optimum/promotion claim. Own real GPU smoke gates all6 arms; concurrency2, after existing chain."
+    }
+  },
+  "initial_screen": "47465173",
+  "superseded_screen": [
+    {
+      "job": "47465173",
+      "scope": "Only failed task 5 and cancelled unstarted tasks migrated; completed and active original tasks preserved.",
+      "migrated_original_indices": [
+        5,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "preserved_original_jobs": [
+        "47465173_29",
+        "47465173_30"
+      ],
+      "reason": "Shared temporary JSON filename race before training. Unique temporary files in fresh namespaces; engine/config/scoring unchanged."
+    }
+  ],
+  "repairs": {
+    "atomic_status_v2_20261029": {
+      "root": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/lvd_pg_sentence_tuning_20261024/repairs/atomic_status_v2_20261029",
+      "smoke": "47572331",
+      "screen": "47572332",
+      "original_screen": "47465173",
+      "migrated_original_indices": [
+        5,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "preserved_original_jobs": [
+        "47465173_29",
+        "47465173_30"
+      ],
+      "transition_receipt": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/lvd_pg_sentence_tuning_20261024/supersessions/atomic_status_v2_20261029/transition.json"
+    },
+    "cache_screen_v1_20261029": {
+      "root": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/lvd_pg_sentence_tuning_20261024/repairs/cache_screen_v1_20261029",
+      "smoke": "47591477",
+      "screen": "47591478",
+      "original_screen": "47465173",
+      "migrated_original_indices": [
+        5,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "preserved_original_jobs": [
+        "47465173_29",
+        "47465173_30"
+      ],
+      "transition_receipt": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/lvd_pg_sentence_tuning_20261024/supersessions/cache_stages_v1_20261029/transition.json",
+      "superseded": [
+        {
+          "root": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/lvd_pg_sentence_tuning_20261024/repairs/atomic_status_v2_20261029",
+          "smoke": "47572331",
+          "screen": "47572332",
+          "original_screen": "47465173",
+          "migrated_original_indices": [
+            5,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "preserved_original_jobs": [
+            "47465173_29",
+            "47465173_30"
+          ],
+          "transition_receipt": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/lvd_pg_sentence_tuning_20261024/supersessions/atomic_status_v2_20261029/transition.json"
+        }
+      ]
+    }
+  },
+  "audits": {
+    "historical_baseline_20261029": {
+      "root": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/lvd_pg_sentence_tuning_20261024/audits/historical_baseline_20261029",
+      "smoke": "47573832",
+      "full": "47573833",
+      "placement": "Before repaired smoke, after preserved original tasks",
+      "note": "Real GPU smoke then read-only four-group historical/control checkpoint evaluation. Fitting source unchanged; comparison does not bypass promotion gates."
+    },
+    "cache_first_20261029": {
+      "root": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/lvd_pg_sentence_tuning_20261024/audits/cache_first_v2_20261029",
+      "smoke": "47590770",
+      "kind": "cache_io_probe",
+      "placement": "After verified completed historical comparison, before repaired first-wave smoke",
+      "note": "COMPLETED real GPU cache-hit probe; verified exact source reversal and cached IDs; unfinished trials migrated with their own fallback smoke gate.",
+      "superseded": [
+        {
+          "root": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/lvd_pg_sentence_tuning_20261024/audits/cache_first_20261029",
+          "smoke": "47579443",
+          "kind": "cache_io_probe",
+          "placement": "Before repaired first-wave smoke, after historical comparison",
+          "note": "CPU cached-label equivalence passed; real GPU full-group cached K800 smoke pending. No trial source migration.",
+          "reason": "Missing packaged evidence.jl failed before fitting manifest/checkpoint; unchanged helper included and hashed in fresh namespace"
+        }
+      ]
+    }
+  }
+}

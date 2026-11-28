@@ -1,0 +1,70 @@
+{
+  "job_id": "47340495",
+  "selected_cids": [
+    61,
+    24,
+    14
+  ],
+  "selection_rule": "smallest completed cid, median completed cid, upper-size completed cid; selected by training sample size, not measured improvement",
+  "best_existing_task": "pos50_token800_indep200_init2_final4_abl_sent200_tok800",
+  "existing_completed_cids": 114,
+  "matched_existing_comparison": {
+    "formula": "sum(val_tokens_c * val_bpt_c) / sum(val_tokens_c)",
+    "token800_bpt": 9.549973886159323,
+    "token200_bpt": 9.717971085961237,
+    "same_cids": true,
+    "caveat": "Existing logs score assigned inner heads, not the complete marginal model. Rounded per-cid log values used."
+  },
+  "new_metric": "Exact marginal over inner heads, conditioned on the selected outer sentence cluster; non-pad token denominator. Not full-model perplexity.",
+  "intervention": "Fixed graph; fixed shared full-vocabulary emissions phi; update HCLT categorical cluster leaves and sum weights by token-evidence EM; no splitting/growing; priors fitted identically before both arms.",
+  "checkpoint_selection": "Fixed random half of pre-existing validation rows; other half scored only at baseline and selected checkpoint. Pre-existing validation data has been used in prior exploratory ablations; not a fresh independent benchmark test.",
+  "maximum_epochs": 10,
+  "patience": 2,
+  "inertia": 0.99,
+  "pseudocount": 0.1,
+  "seed": 20261018,
+  "job_history": [
+    {
+      "job_id": "47340487",
+      "status": "failed before training",
+      "reason": "JSON serialization of a metadata vector; numerical checks passed"
+    },
+    {
+      "job_id": "47340495",
+      "status": "completed, exit 0",
+      "partition": "requeue-gpu",
+      "node": "r12n01"
+    },
+    {
+      "job_id": "47340503",
+      "status": "completed, exit 0",
+      "objective": "cluster",
+      "partition": "requeue-gpu",
+      "node": "r12n01"
+    }
+  ],
+  "matched_control": "Same checkpoint, priors, shared phi, graph, optimizer, seed, maximum steps and monitor split; training observes hard token-cluster IDs instead of token evidence.",
+  "result_summary": {
+    "baseline": {
+      "n_tokens": 243253,
+      "sum_loglikelihood": -1747550.0354938507,
+      "bpt": 10.364442658106212,
+      "ppl": 1318.281411807888
+    },
+    "cluster_em": {
+      "n_tokens": 243253,
+      "sum_loglikelihood": -1746421.6367058754,
+      "bpt": 10.357750303497813,
+      "ppl": 1312.1803472000272
+    },
+    "token_em": {
+      "n_tokens": 243253,
+      "sum_loglikelihood": -1732300.799252987,
+      "bpt": 10.274001851612404,
+      "ppl": 1238.1770011781296
+    },
+    "token_vs_baseline_relative_ppl": -0.060764272265588115,
+    "token_vs_control_relative_ppl": -0.056397236995515465
+  },
+  "numerical_verification": "Passed for every per-cluster and aggregate BPT/PPL calculation (50-digit precision)."
+}

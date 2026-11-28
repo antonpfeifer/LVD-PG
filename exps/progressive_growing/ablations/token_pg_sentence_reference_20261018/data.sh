@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=tref_data
+#SBATCH --partition=normal
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=32G
+#SBATCH --time=04:00:00
+#SBATCH --output=/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/token_pg_sentence_reference_20261018/logs/data-%j.log
+source /scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/token_pg_sentence_reference_20261018/env.sh
+"$PYTHON" prepare_data.py

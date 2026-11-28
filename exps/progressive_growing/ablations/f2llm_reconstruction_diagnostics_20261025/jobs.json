@@ -1,0 +1,17 @@
+{
+  "jobs": {
+    "smoke": "47475968",
+    "pilot": "47475969",
+    "pilot_report": "47475970",
+    "full": "47475971",
+    "full_report": "47475972",
+    "global_comparison": "47475973"
+  },
+  "submitted_at": "2026-10-25T10:06:59.441366+01:00",
+  "remote_directory": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/f2llm_reconstruction_diagnostics_20261025",
+  "config_sha256": "365dfb41edd6abf2610fd38c43ce285fe5480a12b01f72845a3304ad7ccc2df4",
+  "external_dependencies": {
+    "production_components": "47460093",
+    "global_production_scoring": "47432181"
+  }
+}

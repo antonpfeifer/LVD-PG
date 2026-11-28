@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=tref_report
+#SBATCH --partition=normal
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=32G
+#SBATCH --time=02:00:00
+#SBATCH --output=/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/token_pg_sentence_reference_20261018/logs/report-%j.log
+source /scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/token_pg_sentence_reference_20261018/env.sh
+"$PYTHON" report.py

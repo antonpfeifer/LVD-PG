@@ -1,0 +1,19 @@
+{
+  "root": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/lvd_pg_sentence_tuning_20261024/extensions/init_capacity_interactions_20261030",
+  "smoke": "47592648",
+  "screen": "47592649",
+  "depends_on_capacity_trial_array": "47591480",
+  "trials": [
+    "init1_latents32",
+    "init1_token1200",
+    "init1_token1200_latents32",
+    "init1_epochs37",
+    "init1_epochs38",
+    "init2_epochs67"
+  ],
+  "created_unix": 1793319956.4413419,
+  "input_audit_sha256": "04ea93d97a4917e339181278a476548344b5761d8f816e19a8fc2ee0959c25d2",
+  "independent_check_sha256": "dfc69f8c0d15ad2f245b45b40d207b4cd62bd5f1de05ebadeece8c1cca77ff0c",
+  "source_snapshot_sha256": "48b4c100b47ad1677514c54dcb29aacfaf310695a17d456c52aaf67065a807fe",
+  "note": "Prospective interaction and training-budget diagnostics; no optimum/promotion claim. Own real GPU smoke gates all6 arms; concurrency2, after existing chain."
+}

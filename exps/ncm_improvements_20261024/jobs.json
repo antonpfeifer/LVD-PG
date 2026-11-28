@@ -1,0 +1,276 @@
+{
+  "created_utc": "2026-10-24T15:13:45.516826+00:00",
+  "remote_root": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/ncm_improvements_20261024",
+  "code_id": "e902df3e84a2efee7cbd9fcc189ed28626e77cd5fc1cb12239b0d0372f8d0db5",
+  "reviewed_implementation_commit": "32f1d66",
+  "policy": "Nine separate development trials plus one combination; phase arrays capped at two GPUs; only frozen winner receives full 8M/2M run.",
+  "smoke": {
+    "job_id": "47465815",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "log": "outputs/logs/smoke-47465815.log",
+    "sha256": "0453bae259f7c03a3bd83cf20e048e527db66f96bddc1ca1784c78f25b52bb30"
+  },
+  "jobs": {
+    "prepare": {
+      "job_id": "47465958",
+      "stage": "prepare",
+      "depends_on": [],
+      "dependency_job_ids": [],
+      "options": [
+        "--partition=express",
+        "--gres=none",
+        "--cpus-per-task=2",
+        "--mem=8G",
+        "--time=00:20:00"
+      ],
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--job-name=ncmimp_prepare",
+        "--output=outputs/logs/prepare-%A_%a.log",
+        "--partition=express",
+        "--gres=none",
+        "--cpus-per-task=2",
+        "--mem=8G",
+        "--time=00:20:00",
+        "submit.sh",
+        "prepare"
+      ],
+      "log": "outputs/logs/prepare-47465958_*.log"
+    },
+    "original_features": {
+      "job_id": "47465959",
+      "stage": "original",
+      "depends_on": [
+        "prepare"
+      ],
+      "dependency_job_ids": [
+        "47465958"
+      ],
+      "options": [],
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--job-name=ncmimp_original_features",
+        "--output=outputs/logs/original_features-%A_%a.log",
+        "--dependency=afterok:47465958",
+        "submit.sh",
+        "original"
+      ],
+      "log": "outputs/logs/original_features-47465959_*.log"
+    },
+    "student_screens": {
+      "job_id": "47465998",
+      "stage": "screens",
+      "depends_on": [
+        "original_features"
+      ],
+      "dependency_job_ids": [
+        "47465959"
+      ],
+      "options": [
+        "--partition=gpu4090",
+        "--array=0,2-5%2"
+      ],
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--job-name=ncmimp_student_screens",
+        "--output=outputs/logs/student_screens-%A_%a.log",
+        "--partition=gpu4090",
+        "--array=0,2-5%2",
+        "--dependency=afterok:47465959",
+        "submit.sh",
+        "screens"
+      ],
+      "log": "outputs/logs/student_screens-47465998_*.log"
+    },
+    "soft_screen": {
+      "job_id": "47465999",
+      "stage": "soft",
+      "depends_on": [
+        "student_screens"
+      ],
+      "dependency_job_ids": [
+        "47465998"
+      ],
+      "options": [
+        "--partition=gpu4090"
+      ],
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--job-name=ncmimp_soft_screen",
+        "--output=outputs/logs/soft_screen-%A_%a.log",
+        "--partition=gpu4090",
+        "--dependency=afterok:47465998",
+        "submit.sh",
+        "soft"
+      ],
+      "log": "outputs/logs/soft_screen-47465999_*.log"
+    },
+    "teacher_continuations": {
+      "job_id": "47466000",
+      "stage": "teachers",
+      "depends_on": [
+        "soft_screen"
+      ],
+      "dependency_job_ids": [
+        "47465999"
+      ],
+      "options": [
+        "--partition=gpu4090",
+        "--array=0-2%2"
+      ],
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--job-name=ncmimp_teacher_continuations",
+        "--output=outputs/logs/teacher_continuations-%A_%a.log",
+        "--partition=gpu4090",
+        "--array=0-2%2",
+        "--dependency=afterok:47465999",
+        "submit.sh",
+        "teachers"
+      ],
+      "log": "outputs/logs/teacher_continuations-47466000_*.log"
+    },
+    "teacher_screens": {
+      "job_id": "47466001",
+      "stage": "screens",
+      "depends_on": [
+        "teacher_continuations"
+      ],
+      "dependency_job_ids": [
+        "47466000"
+      ],
+      "options": [
+        "--partition=gpu4090",
+        "--array=6-8%2"
+      ],
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--job-name=ncmimp_teacher_screens",
+        "--output=outputs/logs/teacher_screens-%A_%a.log",
+        "--partition=gpu4090",
+        "--array=6-8%2",
+        "--dependency=afterok:47466000",
+        "submit.sh",
+        "screens"
+      ],
+      "log": "outputs/logs/teacher_screens-47466001_*.log"
+    },
+    "combination_screen": {
+      "job_id": "47466002",
+      "stage": "combine",
+      "depends_on": [
+        "teacher_screens"
+      ],
+      "dependency_job_ids": [
+        "47466001"
+      ],
+      "options": [
+        "--partition=gpu4090"
+      ],
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--job-name=ncmimp_combination_screen",
+        "--output=outputs/logs/combination_screen-%A_%a.log",
+        "--partition=gpu4090",
+        "--dependency=afterok:47466001",
+        "submit.sh",
+        "combine"
+      ],
+      "log": "outputs/logs/combination_screen-47466002_*.log"
+    },
+    "production": {
+      "job_id": "47488902",
+      "stage": "production",
+      "depends_on": [],
+      "dependency_job_ids": [],
+      "options": [
+        "--partition=gpu4090",
+        "--time=24:00:00",
+        "--mem=64G"
+      ],
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--partition=gpu4090",
+        "--time=24:00:00",
+        "--mem=64G",
+        "--job-name=ncmimp_production_storage_resume",
+        "--output=outputs/logs/production-storage-resume-%A_%a.log",
+        "submit.sh",
+        "production"
+      ],
+      "log": "outputs/logs/production-storage-resume-47488902_*.log",
+      "resumes_job": "47466003"
+    }
+  },
+  "replacements": [
+    {
+      "stage": "production",
+      "old_job_id": "47466003",
+      "job_id": "47488902",
+      "submitted_utc": "2026-10-25T14:35:11.906637+00:00",
+      "reason": "GPFS user hard quota reached during atomic checkpoint write; verified local lossless archive of redundant screen intermediates freed quota; size-matched write/read and preserved resume-statistic checks pass.",
+      "previous_job": {
+        "job_id": "47466003",
+        "stage": "production",
+        "depends_on": [
+          "combination_screen"
+        ],
+        "dependency_job_ids": [
+          "47466002"
+        ],
+        "options": [
+          "--partition=gpu4090",
+          "--time=24:00:00",
+          "--mem=64G"
+        ],
+        "command": [
+          "sbatch",
+          "--parsable",
+          "--job-name=ncmimp_production",
+          "--output=outputs/logs/production-%A_%a.log",
+          "--partition=gpu4090",
+          "--time=24:00:00",
+          "--mem=64G",
+          "--dependency=afterok:47466002",
+          "submit.sh",
+          "production"
+        ],
+        "log": "outputs/logs/production-47466003_*.log"
+      },
+      "resume": {
+        "verified_utc": "2026-10-25T14:34:27.577013+00:00",
+        "recovered_resume_sha256": "f77d706d7c233bf88ac1abc97e8034af3d4c44902f8c6319d0d273e59963ab44",
+        "next_epoch": 0,
+        "rows": 4864000,
+        "tokens": 125309602,
+        "joint_responsibility_mass": 4864000.000000008,
+        "core_code_id": "e902df3e84a2efee7cbd9fcc189ed28626e77cd5fc1cb12239b0d0372f8d0db5",
+        "full_size_checkpoint_write_and_reload": "PASS",
+        "original_resume_unchanged": true
+      },
+      "archive_receipt": "outputs/storage_recovery_archive.json"
+    }
+  ],
+  "completion": {
+    "status": "verified_complete",
+    "final_scoring_job_id": "47488902",
+    "full_model_perplexity": 923.815424090942,
+    "display_perplexity": "923.8",
+    "training_sentences": 8000000,
+    "training_nonpad_tokens": 206063879,
+    "test_sentences": 2000000,
+    "test_nonpad_tokens": 51453783,
+    "result_sha256": "a08809143e7c91ceaf629caeb493a3223df6556c82235b573e681a5e56ad2ae8",
+    "verification_sha256": "5fbcfcdbd977b8e0aa2a7301be0010f11087c66226f3b5623aad1267ca51456c",
+    "report": "Results.md"
+  }
+}

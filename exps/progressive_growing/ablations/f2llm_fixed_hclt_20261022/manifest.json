@@ -1,0 +1,58 @@
+{
+  "reference_job": "47281817",
+  "current_reference_continuation": "47427878",
+  "reference_task": "pos50_token800_indep200_init2_final4_abl_sent200_tok800",
+  "teacher": "codefuse-ai/F2LLM-4B",
+  "dataset_directory": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/LVD_for_wikitext/data/data_wikitext/10M",
+  "lvd": {
+    "outer_sentence_groups": 200,
+    "token_clusters": 800,
+    "heads_fixed_from_start": 4,
+    "hidden_states": 16,
+    "distillation_epochs": 50,
+    "native_token_em_max_epochs": 50,
+    "growing": false,
+    "pruning": false,
+    "outer_mixture_train_samples": 20000
+  },
+  "random": {
+    "teacher_grouping": false,
+    "teacher_token_targets": false,
+    "teacher_features": false,
+    "hidden_states": 128,
+    "restarts": 3,
+    "seeds": [
+      20261022,
+      20262022,
+      20263022
+    ],
+    "native_token_em_max_epochs": 50,
+    "structure_training_sample": 200000,
+    "structure": "Sparse empirical raw-token mutual-information maximum spanning tree"
+  },
+  "common": {
+    "batch_size": 256,
+    "pseudocount": 0.1,
+    "inertia": [
+      0.9,
+      0.99
+    ],
+    "checkpoint_patience": 5,
+    "min_improvement_bpt": 0.0001,
+    "validation_monitor_samples_random": 5000,
+    "selection": "validation only",
+    "padding": "missing evidence, excluded from real-token denominator"
+  },
+  "paper": "https://arxiv.org/abs/2210.04398",
+  "sources_sha256": {
+    "lvd.jl": "84dbb0683c04c93fa89ca5f1a05a30256029ef75a8175f0b288382cc4a13ed34",
+    "._common.jl": "b865276eb6a01f7bb7463e5630228d028cc89175d91b6293f1d5084a09470975",
+    "common.jl": "7d2d24289b256214f1bb12f252624262812e627671881675a5ab4ac6db6b5133",
+    "random.jl": "85271f9019982c385927797bd2441bc8899ebb4175716b66a0913866ec7e126a",
+    "reference_helpers.jl": "ae93a02a5ddad792b106571b69686a66d33e59a13152fe12245129590898d8bb",
+    "._lvd.jl": "b865276eb6a01f7bb7463e5630228d028cc89175d91b6293f1d5084a09470975",
+    "evidence.jl": "e1a039bc9fb375cc7e9bb8090af8932ecf1a5a4864d084843afbd25a0ef3866c",
+    "._evidence.jl": "b865276eb6a01f7bb7463e5630228d028cc89175d91b6293f1d5084a09470975",
+    "._random.jl": "b865276eb6a01f7bb7463e5630228d028cc89175d91b6293f1d5084a09470975"
+  }
+}

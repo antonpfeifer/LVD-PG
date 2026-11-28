@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "model_name": "codefuse-ai/F2LLM-4B",
+    "pad_token_id": 151643,
+    "vocab_size": 151643
+  },
+  "files": {
+    "data_train.npy": {
+      "path": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/LVD_for_wikitext/data/data_wikitext/10M/data_train.npy",
+      "sha256": "b35e86c8e7d648a1e5c05bb2acb273c1ac167a711438d9755832c0cccb7640a2",
+      "bytes": 1600000128,
+      "shape": [
+        8000000,
+        50
+      ]
+    },
+    "data_test.npy": {
+      "path": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/LVD_for_wikitext/data/data_wikitext/10M/data_test.npy",
+      "sha256": "cac42b701d4358c3c3288667a2ff6a5fb54e2880b73fc48760ea3d771bf8d6e7",
+      "bytes": 400000128,
+      "shape": [
+        2000000,
+        50
+      ]
+    },
+    "model_metadata.json": {
+      "path": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/LVD_for_wikitext/data/data_wikitext/10M/model_metadata.json",
+      "sha256": "72bfaae77ec415c09626fb0c2e1a2077e37a317c102652803d5a1e29e258baf6",
+      "bytes": 84
+    }
+  },
+  "outer_cache_sha256": "d25312fd06d321d00b38ef8683c1b6d7e551cfb592c17733990367d2973b2bf9"
+}

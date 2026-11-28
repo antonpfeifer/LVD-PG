@@ -1,0 +1,35 @@
+{
+  "seed": 0,
+  "arms": [
+    "sentence"
+  ],
+  "vocabulary": 151643,
+  "pad_id": 151643,
+  "repository": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg",
+  "data_source": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/LVD_for_wikitext/data/data_wikitext/10M",
+  "production_task": "pos50_token800_indep200_init2_final4_abl_sent200_tok800",
+  "production_top_checkpoint": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/temp/temp_wikitext/top_level_pcs/pos50_token800_indep200_init2_final4_abl_sent200_tok800_top_resume_20261022.jpc",
+  "position_clusters": 200,
+  "initial_heads": 2,
+  "final_heads": 4,
+  "low_latents": 2,
+  "low_epochs": 50,
+  "low_batch": 256,
+  "prune_threshold": 0.0001,
+  "em_pseudocount": 0.1,
+  "top_hidden": 64,
+  "top_batch": 256,
+  "top_inertia": 0.99,
+  "evaluation_sentences": 20000,
+  "top_seed": 0,
+  "top_epochs_per_phase": [
+    10,
+    10
+  ],
+  "scope": "Single-seed exploratory comparison against existing production data and top sampling; differing capacities and objectives; no document-ID independence claim",
+  "budgets": {
+    "train": 514261,
+    "dev": 128922,
+    "test": 524270
+  }
+}

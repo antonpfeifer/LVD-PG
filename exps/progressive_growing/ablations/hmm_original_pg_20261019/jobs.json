@@ -1,0 +1,56 @@
+[
+  {
+    "job_id": "47358717",
+    "command": [
+      "sbatch",
+      "--parsable",
+      "--nodes=1",
+      "--ntasks=1",
+      "--cpus-per-task=8",
+      "--mem=96G",
+      "--partition=gpuh200mini,gpuh200",
+      "--gres=gpu:1",
+      "--time=12:00:00",
+      "--job-name=hmm_original_pg128",
+      "--chdir=/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/hmm_original_pg_20261019",
+      "--output=/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/hmm_original_pg_20261019/logs/run_%j.log",
+      "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/hmm_original_pg_20261019/run.sh"
+    ]
+  },
+  {
+    "job_id": "47358828",
+    "command": [
+      "sbatch",
+      "--parsable",
+      "--nodes=1",
+      "--ntasks=1",
+      "--cpus-per-task=8",
+      "--mem=96G",
+      "--partition=gpuh200mini,gpuh200",
+      "--gres=gpu:1",
+      "--time=12:00:00",
+      "--job-name=hmm_original_pg128",
+      "--chdir=/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/hmm_original_pg_20261019",
+      "--output=/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/hmm_original_pg_20261019/logs/run_%j.log",
+      "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/hmm_original_pg_20261019/run.sh"
+    ]
+  },
+  {
+    "job_id": "47369187",
+    "command": [
+      "sbatch",
+      "--parsable",
+      "--nodes=1",
+      "--ntasks=1",
+      "--cpus-per-task=8",
+      "--mem=96G",
+      "--partition=gpuh200mini,gpuh200",
+      "--gres=gpu:1",
+      "--time=12:00:00",
+      "--job-name=hmm_original_pg128",
+      "--chdir=/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/hmm_original_pg_20261019",
+      "--output=/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/hmm_original_pg_20261019/logs/run_%j.log",
+      "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/hmm_original_pg_20261019/run.sh"
+    ]
+  }
+]

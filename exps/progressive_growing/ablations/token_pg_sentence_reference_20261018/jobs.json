@@ -1,0 +1,76 @@
+{
+  "experiment": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/token_pg_sentence_reference_20261018",
+  "created_utc": "2026-10-18T16:30:13.285448+00:00",
+  "data": 47342231,
+  "smoke": 47342357,
+  "stages": {
+    "annotate": 47342360,
+    "low": "47461398",
+    "evidence": 47342362,
+    "top": 47342363,
+    "score": "47526564",
+    "report": 47342365
+  },
+  "submission_commands": {
+    "annotate": [
+      "sbatch",
+      "--parsable",
+      "--job-name=tref_annotate",
+      "--array=0-2%1",
+      "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/token_pg_sentence_reference_20261018/gpu.sh",
+      "annotate"
+    ],
+    "low": [
+      "sbatch",
+      "--parsable",
+      "--job-name=tref_low",
+      "--array=0-31,50-149%3",
+      "--dependency=afterok:47342360",
+      "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/token_pg_sentence_reference_20261018/gpu.sh",
+      "low"
+    ],
+    "evidence": [
+      "sbatch",
+      "--parsable",
+      "--job-name=tref_evidence",
+      "--array=0-31,50-149%3",
+      "--dependency=afterok:47342361",
+      "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/token_pg_sentence_reference_20261018/gpu.sh",
+      "evidence"
+    ],
+    "top": [
+      "sbatch",
+      "--parsable",
+      "--job-name=tref_top",
+      "--array=0-8%2",
+      "--mem=128G",
+      "--dependency=afterok:47342362",
+      "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/token_pg_sentence_reference_20261018/gpu.sh",
+      "top"
+    ],
+    "score": [
+      "sbatch",
+      "--parsable",
+      "--job-name=tref_score",
+      "--array=0-2%1",
+      "--mem=128G",
+      "--dependency=afterok:47342363",
+      "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/token_pg_sentence_reference_20261018/gpu.sh",
+      "score"
+    ],
+    "report": [
+      "sbatch",
+      "--parsable",
+      "--job-name=tref_report",
+      "--dependency=afterok:47342364",
+      "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/token_pg_sentence_reference_20261018/report.sh"
+    ]
+  },
+  "recovery_20261024": {
+    "receipt": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/recovery_20261024/receipt.json",
+    "low_job": "47461398",
+    "gpu_smoke": "47461396"
+  },
+  "recovery_20261025": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/full_recovery_20261025/receipt.json",
+  "recovery_20261027": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/completion_repair_20261027/receipt.json"
+}

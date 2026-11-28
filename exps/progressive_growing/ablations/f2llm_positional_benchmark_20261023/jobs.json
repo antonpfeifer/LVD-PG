@@ -1,0 +1,19 @@
+{
+  "experiment": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/f2llm_positional_benchmark_20261023",
+  "production_low_job": "47460093",
+  "production_top_job": "47427879",
+  "stages": {
+    "prepare": "47432177",
+    "low": "47461397",
+    "evidence": "47432179",
+    "top": "47432180",
+    "production_score": "47432181",
+    "report": "47432182"
+  },
+  "recovery_receipt": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/quota_recovery_20261023/receipt.json",
+  "recovery_20261024": {
+    "receipt": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/recovery_20261024/receipt.json",
+    "low_job": "47461397",
+    "gpu_smoke": "47461396"
+  }
+}

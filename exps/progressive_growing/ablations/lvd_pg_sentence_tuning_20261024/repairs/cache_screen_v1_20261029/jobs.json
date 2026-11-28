@@ -1,0 +1,58 @@
+{
+  "root": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/lvd_pg_sentence_tuning_20261024/repairs/cache_screen_v1_20261029",
+  "smoke": "47591477",
+  "screen": "47591478",
+  "original_screen": "47465173",
+  "migrated_original_indices": [
+    5,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44
+  ],
+  "preserved_original_jobs": [
+    "47465173_29",
+    "47465173_30"
+  ],
+  "transition_receipt": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/lvd_pg_sentence_tuning_20261024/supersessions/cache_stages_v1_20261029/transition.json",
+  "superseded": [
+    {
+      "root": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/lvd_pg_sentence_tuning_20261024/repairs/atomic_status_v2_20261029",
+      "smoke": "47572331",
+      "screen": "47572332",
+      "original_screen": "47465173",
+      "migrated_original_indices": [
+        5,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "preserved_original_jobs": [
+        "47465173_29",
+        "47465173_30"
+      ],
+      "transition_receipt": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/lvd_pg_sentence_tuning_20261024/supersessions/atomic_status_v2_20261029/transition.json"
+    }
+  ]
+}

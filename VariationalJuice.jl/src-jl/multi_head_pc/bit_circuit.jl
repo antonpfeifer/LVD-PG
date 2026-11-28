@@ -3,7 +3,56 @@ using ProbabilisticCircuits: BitsNode, tag_at
 
 # NOTE (packaging): struct moved to src/multi_head_pc/multi_head_bit_circuit.jl (single definition; see src/VariationalJuice.jl).
 
+# Heap-size estimator for the UInt32-addressing guard below.  Mirrors
+# BitsProbCircuit construction exactly: each *unique* Categorical input
+# node appends 2K+1 Float32s (K log-probs + K+1 parameter-learning scratch),
+# and shared subcircuits are converted once (same objectid memoization as
+# the foldup_aggregate pass in DirectedAcyclicGraphs).
+function estimate_bits_heap_entries(pcs::Vector{<:ProbCircuit})
+    seen = Set{UInt}()
+    total = Int64(0)
+    nleaves = 0
+    maxk = 0
+    function visit(n::ProbCircuit)
+        oid = objectid(n)
+        (oid in seen) && return
+        push!(seen, oid)
+        if isinput(n)
+            d = dist(n)
+            if d isa PCs.Categorical
+                k = PCs.num_categories(d)
+                total += Int64(2) * Int64(k) + Int64(1)
+                nleaves += 1
+                maxk = max(maxk, k)
+            end
+        else
+            for c in inputs(n)
+                visit(c)
+            end
+        end
+    end
+    for pc in pcs
+        visit(pc)
+    end
+    (total = total, nleaves = nleaves, maxk = maxk)
+end
+
 function CuMultiHeadBitsProbCircuit(pcs::Vector{<:ProbCircuit})
+    # Guard (2026-10-08): BitsProbCircuit packs every Categorical leaf's
+    # parameters into ONE heap vector addressed by UInt32.  Token PCs carry
+    # full-vocabulary leaves (K=151643, ~303k entries each), so wide grown
+    # structures (e.g. 8 heads x 32 latents on the 108k-row cluster) push the
+    # heap past 2^32 entries and die with a cryptic
+    # `InexactError: trunc(UInt32, ...)` deep in package code.  Fail fast
+    # with the true cause + remediation instead.
+    est = estimate_bits_heap_entries(pcs)
+    if est.total + Int64(1) > Int64(typemax(UInt32))
+        error("Refusing bits conversion: estimated heap is $(est.total) Float32 entries over " *
+            "$(est.nleaves) Categorical leaves (max K=$(est.maxk)), exceeding UInt32 addressing " *
+            "(2^32-1). BitsProbCircuit would die with `InexactError: trunc(UInt32, ...)` after " *
+            "minutes of work. Shrink the structure (fewer heads/latents, stronger pruning) or " *
+            "split the conversion per head.")
+    end
     # add a fake root node to maximally reuse existing BitsPC code
     fake_pc = summate(pcs...) 
 

@@ -1,0 +1,49 @@
+{
+  "config": {
+    "seed": 20261024,
+    "train_path": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/LVD_for_wikitext/data/data_wikitext/10M/data_train.npy",
+    "test_path": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/LVD_for_wikitext/data/data_wikitext/10M/data_test.npy",
+    "codes_path": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/ncm_local_decoder_20261023/runs/full/codes_train.npy",
+    "teacher_root": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/ncm_local_decoder_20261023",
+    "positions": 50,
+    "vocab_size": 151669,
+    "pad_id": 151643,
+    "states": 128,
+    "initial_heads": 2,
+    "final_heads": 4,
+    "epochs_per_stage": 3,
+    "batch_size": 256,
+    "pilot_rows": 30000,
+    "pilot_dev_rows": 5000,
+    "development_rows": 100000,
+    "structure_rows": 10000,
+    "flow_rows": 4096,
+    "grow_fraction": 0.4,
+    "prune_threshold": 1e-06,
+    "smoothing_mass": 1.0,
+    "root_em_iterations": 20,
+    "score_batch": 512
+  },
+  "active_groups": [
+    6,
+    7
+  ],
+  "global_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4368998,
+    3631002
+  ],
+  "teacher_sha256": "f91503c31dc05a8d222851e3939e91c7490171646e44f767dfad40376dbb38f2",
+  "codes_sha256": "092a4f832dc9f02a24180e07a3f32a779c5f7e55cc6b59efa731a852b1fd9027",
+  "train_sha256": "b35e86c8e7d648a1e5c05bb2acb273c1ac167a711438d9755832c0cccb7640a2",
+  "test_sha256": "cac42b701d4358c3c3288667a2ff6a5fb54e2880b73fc48760ea3d771bf8d6e7",
+  "training_tokens": 206063879,
+  "teacher_code_check": "first16rows exact match",
+  "features": "mean reconstructed teacher code embeddings over nonpad tokens",
+  "development": "100000 fixed training rows; no original test rows"
+}

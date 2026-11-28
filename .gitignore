@@ -25,3 +25,8 @@ exps/progressive_growing/pg_logs_*.sh
 
 # Slurm default job outputs (job logs under temp/logs/*.dat are kept by convention)
 slurm-*.out
+
+# Backups and vendored deps
+*.bak_*
+._*
+exps/ncm_local_decoder_20261023/deps/

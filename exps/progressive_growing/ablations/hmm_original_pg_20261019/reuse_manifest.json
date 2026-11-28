@@ -1,0 +1,11 @@
+{
+  "pruning": false,
+  "original_parallel_pg": "f8e3cd220ea9720f47ed5eb6474215b4cbcdcb5c8b31b2dd60b99502c27961ae",
+  "adapted_parallel_pg": "964856738957d601b071e1f0f8158816c44d487999f925b98006cd0de8efc363",
+  "original_kmeans": "f8386cbdbae35b4a9aa59a56e8d5e567bacd8f93ca5c8cc523a5755d04418d4e",
+  "reused_kmeans": "f8386cbdbae35b4a9aa59a56e8d5e567bacd8f93ca5c8cc523a5755d04418d4e",
+  "original_flow_grow": "ae50c69dfabb4cba7c6dc19b925b149af77442373ab0b63cef7796722435d82e",
+  "reused_flow_grow": "ae50c69dfabb4cba7c6dc19b925b149af77442373ab0b63cef7796722435d82e",
+  "source_hmm": "6713410577ca88ea2e73dba021bf4f2a0d6c300a8fd188f8ca777dc03ef6a524",
+  "baseline_checkpoint": "f8d9b31ce3f08e23337ff53b691c569820e9557f2754f9bfd62906c92cfb7988"
+}

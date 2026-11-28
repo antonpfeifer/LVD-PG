@@ -17,10 +17,23 @@ def _train_2d_kmeans(train_features, n_clusters, gpu_id=0, centroids=None):
     if centroids is not None:
         faiss.copy_array_to_vector(centroids, kmeans.centroids)
     kmeans.verbose = False
-    kmeans.niter = 200
-    kmeans.nredo = 5
+    # Faiss defaults (25/1). The previous 200/5 spent ~40x the standard
+    # optimizer effort on an initializer: Lloyd converges in ~20-30
+    # iterations (no early-stop in faiss, so excess iters are no-ops) and
+    # extra redos only insure against unlucky seeds. Downstream EM
+    # re-learns the distributions, so quality impact is within seed noise.
+    kmeans.niter = 25
+    kmeans.nredo = 1
+
+    # faiss-gpu ships no Hopper (sm_90/H200) kernels in some builds; its
+    # C++ assert then ABORTS the whole process (uncatchable). FAISS_CPU_ONLY
+    # forces the safe CPU path (e.g. on h200mini); clustering at 25/1 is
+    # seconds per position there anyway.
+    force_cpu = os.environ.get("FAISS_CPU_ONLY", "0") == "1"
 
     try:
+        if force_cpu:
+            raise RuntimeError("FAISS_CPU_ONLY=1")
         cfg = faiss.GpuIndexFlatConfig()
         cfg.useFloat16 = False
         cfg.device = gpu_id

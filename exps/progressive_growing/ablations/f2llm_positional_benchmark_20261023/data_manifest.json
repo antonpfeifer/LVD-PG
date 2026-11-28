@@ -1,0 +1,45 @@
+{
+  "train": {
+    "sentences": 20000,
+    "real_tokens": 514261,
+    "indices_sha256": "4ab4e37441b585660f4bf0cdc2f17797eb50b3827a360295e9637ad0843e23c9"
+  },
+  "dev": {
+    "sentences": 5000,
+    "real_tokens": 128922,
+    "indices_sha256": "19b51615b8202dcf6a42b1c03bb32c419f22cceae8efe07ac3a91d3041800c7c"
+  },
+  "test": {
+    "sentences": 20000,
+    "real_tokens": 524270,
+    "indices_sha256": "58779f36183e018d7c66f96c4065afb7c332b95a09175f8d5722d44dc53a4af7"
+  },
+  "data_train.npy": {
+    "path": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/LVD_for_wikitext/data/data_wikitext/10M/data_train.npy",
+    "shape": [
+      8000000,
+      50
+    ],
+    "size": 1600000128,
+    "mtime_ns": 1790470629394471170
+  },
+  "data_test.npy": {
+    "path": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/LVD_for_wikitext/data/data_wikitext/10M/data_test.npy",
+    "shape": [
+      2000000,
+      50
+    ],
+    "size": 400000128,
+    "mtime_ns": 1790474231057230916
+  },
+  "tokenfeat_train.npy": {
+    "path": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/LVD_for_wikitext/data/data_wikitext/10M/tokenfeat_train.npy",
+    "shape": [
+      8000000,
+      50,
+      2560
+    ],
+    "size": 2048000000128,
+    "mtime_ns": 1790470629669368523
+  }
+}

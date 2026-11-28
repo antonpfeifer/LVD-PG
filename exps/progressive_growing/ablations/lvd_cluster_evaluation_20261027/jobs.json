@@ -1,0 +1,27 @@
+{
+  "started_utc": "2026-10-27T16:03:06.075813+00:00",
+  "jobs": {
+    "lvd_components": "47529992",
+    "lvd_report": "47529862",
+    "pg_components": "47529993",
+    "paired_report": "47529864"
+  },
+  "source_sha256": {
+    "evaluate.py": "ac39b3d40bdc463176d7b1fb05b8c4eed1bdc74e337484e18f2b169461e5bb71",
+    "core.py": "3e7a898a3e5409f894593be2a8454025565939d73377fb3aca6f76ef08685448",
+    "tests.py": "7d331d1c7a1e8db840bb60e58efa0cc942f94c940cc9639aef60d6119a595c4b",
+    "env.sh": "8927091f29eafdc9bccfef9130b9934d031a36e5da423c7baa9baecda8ded2cb",
+    "component.sh": "7ea4d05b814c212e3528a21dcc2356dc25493eefd0bf308543cc1dd9344a3018",
+    "report.sh": "29a03e0958eb04f7a49eb6b2d85a6ebd2be76b5c82a6a849e45311f33a8f4a62",
+    "README.md": "66745e21321551ba26a6a4e44a51fd957eedc01e11ec6b6e7b89630c76c903fc",
+    "batch.py": "dea541ae5b5d1b09d1d17cf2967108b13d4f8714c9d79babcea18ba0ef8d269e",
+    "batch.sh": "46f376cecbb9be42ee2e6a54714b1bfb7c79449d7276db791753376c99df49ad"
+  },
+  "submitted_utc": "2026-10-27T16:03:06.174950+00:00",
+  "batch_replacement": {
+    "old_lvd_array": "47529861",
+    "old_pg_array": "47529863",
+    "completed_components_preserved": 33,
+    "reason": "Persistent CPU workers avoid per-component queue delay; same component function and inputs."
+  }
+}

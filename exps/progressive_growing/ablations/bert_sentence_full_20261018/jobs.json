@@ -1,0 +1,94 @@
+[
+  {
+    "dataset": "1M_bert_suffix",
+    "stage": "low",
+    "range": [
+      1,
+      50
+    ],
+    "job_id": "47342149",
+    "afterok": null
+  },
+  {
+    "dataset": "1M_bert_suffix",
+    "stage": "low",
+    "range": [
+      51,
+      100
+    ],
+    "job_id": "47342150",
+    "afterok": "47342149"
+  },
+  {
+    "dataset": "1M_bert_suffix",
+    "stage": "low",
+    "range": [
+      101,
+      150
+    ],
+    "job_id": "47342151",
+    "afterok": "47342150"
+  },
+  {
+    "dataset": "1M_bert_suffix",
+    "stage": "low",
+    "range": [
+      151,
+      200
+    ],
+    "job_id": "47342152",
+    "afterok": "47342151"
+  },
+  {
+    "dataset": "1M_bert_suffix",
+    "stage": "top",
+    "job_id": "47342153",
+    "afterok": "47342152"
+  },
+  {
+    "dataset": "1M_bert_uncased_suffix",
+    "stage": "low",
+    "range": [
+      1,
+      50
+    ],
+    "job_id": "47342154",
+    "afterok": null
+  },
+  {
+    "dataset": "1M_bert_uncased_suffix",
+    "stage": "low",
+    "range": [
+      51,
+      100
+    ],
+    "job_id": "47342155",
+    "afterok": "47342154"
+  },
+  {
+    "dataset": "1M_bert_uncased_suffix",
+    "stage": "low",
+    "range": [
+      101,
+      150
+    ],
+    "job_id": "47342156",
+    "afterok": "47342155"
+  },
+  {
+    "dataset": "1M_bert_uncased_suffix",
+    "stage": "low",
+    "range": [
+      151,
+      200
+    ],
+    "job_id": "47342157",
+    "afterok": "47342156"
+  },
+  {
+    "dataset": "1M_bert_uncased_suffix",
+    "stage": "top",
+    "job_id": "47342158",
+    "afterok": "47342157"
+  }
+]

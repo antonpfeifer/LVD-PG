@@ -1,0 +1,20 @@
+{
+  "positions": 50,
+  "vocab_size": 151669,
+  "pad_id": 151643,
+  "width": 128,
+  "attention_heads": 4,
+  "encoder_layers": 1,
+  "global_codes": 8,
+  "local_codes": 128,
+  "pc_states": 32,
+  "seed": 20261023,
+  "teacher_epochs": 2,
+  "teacher_batch": 128,
+  "logit_chunk": 512,
+  "learning_rate": 0.0003,
+  "hard_em_epochs": 3,
+  "token_em_epochs": 3,
+  "pc_batch": 1024,
+  "upstream_commit": "c70274273f489abc73832b2b98584a8483b6b203"
+}

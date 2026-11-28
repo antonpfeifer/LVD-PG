@@ -1,0 +1,13 @@
+{
+  "cause": "Shared descendants caused the rewrite to append an unrequested extra head. Computed split_roots was unused and had CartesianIndex rather than integer indices.",
+  "fix": "Honor vectorized head-mask root indices; force their split; append extra roots only for requested indices.",
+  "scope": "Isolated experiment runner. Library and original BERT-uncased runner unchanged.",
+  "sha256": {
+    "transformation_fixed.jl": "89476a669d2a4d617f9c75a69e003643e6b2cba42b6a52efbe280297d8c3c7f3",
+    "low_fixed.jl": "b089e2951f6509dd88cc1b670e78e3763f72806c409e3c6a16b7975390002857",
+    "low_fixed.sh": "3f82d78362bcd0eef74bd211d9da7fceaf1fe5bb191c229fced95658644ac051",
+    "transformation_original.jl": "ae50c69dfabb4cba7c6dc19b925b149af77442373ab0b63cef7796722435d82e",
+    "grow_heads_exact.jl": "6f5fc27ed4d68222d34de25b949d16af7f609b12fb1002a9999776ca45d78a92",
+    "test_growth.jl": "fbb518a75e613703f6e1dda93a812596532dd09500c0a8dda93a9a3e83761058"
+  }
+}

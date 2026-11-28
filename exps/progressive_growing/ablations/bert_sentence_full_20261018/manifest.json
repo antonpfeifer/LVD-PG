@@ -1,0 +1,56 @@
+{
+  "selection": "S=200,K=800: lower non-pad-token-weighted validation BPT on 114 shared completed F2LLM sentence clusters than S=200,K=200. Transfer to BERT is untested.",
+  "formula": "sum(bpt_c * nonpad_validation_tokens_c) / sum(nonpad_validation_tokens_c)",
+  "comparison": {
+    "common_clusters": 114,
+    "nonpad_tokens": 29655902,
+    "K200_bpt": 9.717971085961233,
+    "K800_bpt": 9.549973886159322
+  },
+  "datasets": [
+    "1M_bert_suffix",
+    "1M_bert_uncased_suffix"
+  ],
+  "previous_runs": "Both datasets have 10-cluster restricted-vocabulary ablations only; ModernBERT also has a 10-cluster direct-token feature-HCLT ablation. Neither has a complete sentence pipeline/top model.",
+  "low_level": {
+    "sentence_clusters": 200,
+    "token_clusters": 800,
+    "latents": 16,
+    "initial_heads": 2,
+    "final_heads": 4,
+    "batch_size": 256,
+    "em_epochs": 50,
+    "em_pseudocount": 0.1,
+    "emission_alpha": 1.0,
+    "grow_fraction": 0.4,
+    "prune_threshold": 0.0001,
+    "restricted_vocab": false
+  },
+  "top_level": {
+    "latents": 64,
+    "train_sample": 20000,
+    "validation_sample": 5000,
+    "epochs": [
+      10,
+      10
+    ],
+    "seed": 0,
+    "ll_batch_size": 32
+  },
+  "top_changes": "Explicit data-tag paths and matching sentence/token cache namespace; require all nonempty low-level clusters and fail on stale caches or pseudo-evaluation errors.",
+  "sha256": {
+    "low.sh": "359c3f09a3d8a5337aa6a6f368546c170809b75829ea1cf071f0a57ef8bf665e",
+    "verify.py": "af4fddce78ef899c2bf5c9b7d5b6f498f24a8f70c6732daa5836721d3448da87",
+    "top.sh": "d3793eacd7c99a5371ab8bb2ebb38f91ef09f4c430a4af404d8c988adbd20237",
+    "env.sh": "7d74c3a3a06223c1d09dd0323d8513a5b8635444b3a80cf190aeb30e035811ea",
+    "low.jl": "05ed7d60bff86b38f6cda291af536adf4a68bf8e4365b5d02c599038f382ba83",
+    "top.jl": "eddf89057e54f260c69938cbbc4b364bef74347d5e9de15cfd5945cdb6a65151",
+    "model/pg_config.jl.bak_20261007_prefeat": "99c7ea37d13c10926b9f8c90f322ea3b8f7014fa3c8f981f74570dd21b1afab8",
+    "model/pg_config.jl": "affc78f7840d31b55d1b65affa0c1707213acb5ee4276af0c2b423c71853c4e8",
+    "model/evaluation_result.jl": "7726a54ebe60f7af052df326aeac7370ce25679f91b6c26fafc40efecfccf15b",
+    "model/split.jl": "f705034b53cc00f70217a713ee8a2af4103db38e538e267b59e1aef1c6614f28",
+    "src/kmeans.py": "f8386cbdbae35b4a9aa59a56e8d5e567bacd8f93ca5c8cc523a5755d04418d4e",
+    "src/__pycache__/kmeans.cpython-313.pyc": "8d828b44000520cc39d2ad038a27594da320f4a8466daf2afc9ef6a74f22a651",
+    "src/__pycache__/kmeans.cpython-311.pyc": "69adcb8d9094d77e0fdd105b5987e2bae2d50bc6f88901203ca728156db2496f"
+  }
+}

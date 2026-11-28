@@ -1,0 +1,109 @@
+{
+  "data_source": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/LVD_for_wikitext/data/data_wikitext/10M",
+  "files": {
+    "data_train.npy": {
+      "shape": [
+        8000000,
+        50
+      ],
+      "dtype": "int32",
+      "size": 1600000128,
+      "mtime_ns": 1790470629394471170,
+      "sha256": "b35e86c8e7d648a1e5c05bb2acb273c1ac167a711438d9755832c0cccb7640a2"
+    },
+    "data_test.npy": {
+      "shape": [
+        2000000,
+        50
+      ],
+      "dtype": "int32",
+      "size": 400000128,
+      "mtime_ns": 1790474231057230916,
+      "sha256": "cac42b701d4358c3c3288667a2ff6a5fb54e2880b73fc48760ea3d771bf8d6e7"
+    },
+    "sentencefeat_train.npy": {
+      "shape": [
+        8000000,
+        2560
+      ],
+      "dtype": "float16",
+      "size": 40960000128,
+      "mtime_ns": 1790470629704395330
+    },
+    "sentencefeat_test.npy": {
+      "shape": [
+        2000000,
+        2560
+      ],
+      "dtype": "float16",
+      "size": 10240000128,
+      "mtime_ns": 1790474231399404679
+    },
+    "tokenfeat_train.npy": {
+      "shape": [
+        8000000,
+        50,
+        2560
+      ],
+      "dtype": "float16",
+      "size": 2048000000128,
+      "mtime_ns": 1790470629669368523
+    },
+    "tokenfeat_test.npy": {
+      "shape": [
+        2000000,
+        50,
+        2560
+      ],
+      "dtype": "float16",
+      "size": 512000000128,
+      "mtime_ns": 1790474231366782009
+    }
+  },
+  "metadata": {
+    "model_name": "codefuse-ai/F2LLM-4B",
+    "pad_token_id": 151643,
+    "vocab_size": 151643
+  },
+  "sentence_assignment_sha256": "d25312fd06d321d00b38ef8683c1b6d7e551cfb592c17733990367d2973b2bf9",
+  "screen_cids": [
+    57,
+    18,
+    130,
+    4
+  ],
+  "confirmation_cids": [
+    72,
+    157,
+    145,
+    2,
+    30,
+    38,
+    146,
+    69,
+    29,
+    131,
+    122,
+    129
+  ],
+  "screen_counts": {
+    "57": {
+      "train": 23448,
+      "validation": 5340
+    },
+    "18": {
+      "train": 32603,
+      "validation": 6990
+    },
+    "130": {
+      "train": 43088,
+      "validation": 9806
+    },
+    "4": {
+      "train": 61599,
+      "validation": 17954
+    }
+  },
+  "smoke_cid": 61,
+  "validation_partition": "Within each outer cid in source row order: zero-based even rows development, odd rows confirmation. Historical validation exposure is acknowledged."
+}

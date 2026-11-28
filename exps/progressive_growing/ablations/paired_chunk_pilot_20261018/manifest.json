@@ -1,0 +1,48 @@
+{
+  "seed": 20261018,
+  "source": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/LVD_for_wikitext/data/data_wikitext/1M_bert_chunk_suffix",
+  "metadata": {
+    "model_name": "answerdotai/ModernBERT-base",
+    "pad_token_id": 50283,
+    "vocab_size": 50368,
+    "annotation": "bert_chunk_suffix",
+    "chunk_size": 32
+  },
+  "splits": {
+    "train": {
+      "n_chunks": 8192,
+      "n_tokens": 262144,
+      "source_split": "train",
+      "tokens_sha256": "25eeea1a7d6e53b81c6213c339c9330a13039e6abd8726888b84950726cbc51c",
+      "indices_sha256": "58cfc819748563cb047481a21998b1e0116f9499c7a8f42d6c0e7cfd75928207",
+      "tokenfeat_sha256": "b45462507c8a13557fcd1baab8a0ac03b3c0815fabd983aa1e92fc8100a45766",
+      "sentencefeat_sha256": "9434bf09dc95aa8e1c4d4336b2560b7e743782b19aed77a769de0e6cc7266ee8"
+    },
+    "dev": {
+      "n_chunks": 2048,
+      "n_tokens": 65536,
+      "source_split": "test",
+      "tokens_sha256": "5e0031957901f0d397b19575d81de1e68652ad65ab792fce7af101cfcf0ece3a",
+      "indices_sha256": "fd28ff95f97b54b82dbc53b3ba4fa084def3f03c0ccb506850bd61e9b9016a07",
+      "tokenfeat_sha256": "a4149072aaba8f41b41dbae113e28e463acf482218f296c4489b3ef47a90c54d",
+      "sentencefeat_sha256": "1d9dc135c204c6c57a9e4c2e6933b7e9f653f93f60efecee8c5f2d38e55d9630"
+    },
+    "test": {
+      "n_chunks": 2048,
+      "n_tokens": 65536,
+      "source_split": "test",
+      "tokens_sha256": "2dd4e3f6b7874c7cf11e89f3113f455d96d981da95c8801645eb7b8dc819471c",
+      "indices_sha256": "84f83f979c31deb35080a6d0fb5ca95fd9bab4df87c957d9e15c2952bc92d2ea"
+    }
+  },
+  "git_head": "d6dc1df805061dd81d9ccb7208d3f7e9319abe47",
+  "tracked_diff_sha256": "9b291305b47520d03fcadbaf8ab58a38b3de21269ce1d122c747d75ab9d89857",
+  "test_policy": "test tokens only; no test embeddings, cluster labels, fitting or checkpoint selection",
+  "caveat": "exploratory pilot within an already used validation pool; no parameter-budget match",
+  "outer_train_counts": [
+    870,
+    480,
+    3841,
+    3001
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "prepare": 47341769,
+  "old": 47341879,
+  "cluster": 47341771,
+  "direct": 47341772,
+  "prepare_attempts": [
+    47341578,
+    47341644,
+    47341708,
+    47341769
+  ],
+  "earlier_training_attempts": [
+    47341600,
+    47341601,
+    47341602,
+    47341770,
+    47341836
+  ],
+  "notes": "GPU preflight passed under activated lvd-pg environment. Chunk arms completed all four training groups and are scoring. Old arm uses wikitext categorical route, native rare-cluster head caps and allows empty dev subsets.",
+  "remote_directory": "/scratch/tmp/mpfeife3/bachelorarbeit/lvd-pg/exps/progressive_growing/ablations/paired_chunk_pilot_20261018",
+  "observed_status": {
+    "old": "RUNNING; initial likelihood and normalization checks passed",
+    "cluster": "COMPLETED; exit 0",
+    "direct": "COMPLETED; exit 0"
+  }
+}
